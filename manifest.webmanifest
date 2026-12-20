@@ -1,0 +1,16 @@
+{
+  "name": "กระเป๋าเงินทริป",
+  "short_name": "กระเป๋าทริป",
+  "description": "จดเงินกองกลางทริป แยกกระเป๋า และสรุปว่าใครต้องจ่ายเพิ่มหรือได้เงินคืน",
+  "lang": "th",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f7f8",
+  "theme_color": "#0b4f6c",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

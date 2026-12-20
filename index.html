@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>กระเป๋าเงินทริป</title>
+<meta name="theme-color" content="#0b4f6c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="กระเป๋าทริป">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<style>
+@font-face{font-family:"IBM Plex Sans Thai";font-weight:400;font-display:swap;src:url(fonts/ibm_plex_sans_thai_regular.ttf) format("truetype")}
+@font-face{font-family:"IBM Plex Sans Thai";font-weight:500 600;font-display:swap;src:url(fonts/ibm_plex_sans_thai_semibold.ttf) format("truetype")}
+@font-face{font-family:"IBM Plex Sans Thai";font-weight:700;font-display:swap;src:url(fonts/ibm_plex_sans_thai_bold.ttf) format("truetype")}
+:root{color-scheme:light dark;--bg:#f4f7f8;--card:#fff;--ink:#0e1b22;--mute:#5b6d75;--line:#e2e9ec;--sea:#0b4f6c;--sun:#ffc93c;--in:#0f7a5a;--out:#c2410c;--link:var(--sea)}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1417;--card:#13222a;--ink:#e8f1f3;--mute:#93a8b0;--line:#1f3540;--in:#5fd3a8;--out:#ff9a6b;--link:var(--sun)}}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html{background:var(--sea)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans Thai",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+.num{font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+header{background:var(--sea);color:#fff;padding:calc(18px + env(safe-area-inset-top)) 0 84px}
+.hrow{display:flex;align-items:center;gap:8px}
+.trip{display:flex;align-items:center;gap:4px;background:rgba(255,255,255,.16);border-radius:999px;padding:5px 12px;font-size:15px;font-weight:600;color:#fff;max-width:65%;min-height:36px}
+.trip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hsub{font-size:13px;opacity:.85;flex:1;white-space:nowrap}
+.menu{width:44px;height:44px;border-radius:50%;color:#fff;font-size:22px;font-weight:700;position:relative}
+.drop{position:absolute;right:0;top:46px;background:var(--card);color:var(--ink);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.25);min-width:240px;padding:6px;z-index:5;display:none;text-align:left}
+.drop.show{display:block}
+.drop button{display:block;width:100%;text-align:left;padding:12px 14px;border-radius:10px;font-size:15px;font-weight:500}
+.drop button:active{background:var(--bg)}
+.total{font-size:44px;font-weight:700;line-height:1.05;margin:10px 0 2px}
+.sub{font-size:14px;opacity:.85}
+
+.pockets{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:-64px;padding:8px 16px 14px;max-width:760px;margin-inline:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.pockets::-webkit-scrollbar{display:none}
+.pk{flex:0 0 200px;scroll-snap-align:start;border-radius:22px;padding:16px;color:#fff;text-align:left;min-height:150px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.14);transition:transform .15s}
+.pk::after{content:"";position:absolute;right:-30px;top:-30px;width:110px;height:110px;border-radius:50%;background:rgba(255,255,255,.16)}
+.pk.on{transform:translateY(-4px);outline:3px solid var(--sun);outline-offset:-3px}
+.pk b{font-size:16px;font-weight:600;position:relative}
+.pk .bal{font-size:28px;font-weight:700;line-height:1.1;position:relative}
+.pk small{font-size:13px;opacity:.9;position:relative}
+.pk.add{background:var(--card);color:var(--mute);border:2px dashed var(--line);box-shadow:none;align-items:center;justify-content:center;flex-basis:130px;text-align:center;font-weight:600}
+.pk.add::after{display:none}
+.pk .gear{position:absolute;right:10px;bottom:10px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.22);display:grid;place-items:center;font-size:16px;z-index:1}
+
+.acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:6px 0 22px}
+.act{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 6px;min-height:72px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:14px;font-weight:600}
+.act i{font-style:normal;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:18px;color:#fff}
+.tabs{display:flex;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px;margin-bottom:14px}
+.tabs button{flex:1;padding:10px;border-radius:10px;font-weight:600;color:var(--mute);min-height:44px}
+.tabs button.on{background:var(--sea);color:#fff}
+
+.filter{font-size:14px;color:var(--mute);margin:0 0 8px;display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:44px}
+.filter button{color:var(--link);font-weight:600;min-height:44px}
+.day{text-align:center;font-size:13px;color:var(--mute);margin:18px 0 8px}
+.msg{display:flex;margin:6px 0}
+.msg.in{justify-content:flex-start}.msg.out,.msg.move{justify-content:flex-end}
+.bub{max-width:82%;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:10px 14px;text-align:left}
+.msg.in .bub{border-bottom-left-radius:6px}.msg.out .bub,.msg.move .bub{border-bottom-right-radius:6px}
+.bub .amt{font-size:20px;font-weight:700}
+.msg.in .amt{color:var(--in)}.msg.out .amt{color:var(--out)}
+.bub .meta{font-size:13px;color:var(--mute)}
+.tag{display:inline-block;font-size:12px;color:#fff;border-radius:999px;padding:1px 9px;margin-right:4px}
+.empty{background:var(--card);border:1px dashed var(--line);border-radius:18px;padding:22px;text-align:center;color:var(--mute)}
+
+#sum{display:none}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.kpi span{font-size:13px;color:var(--mute)}.kpi b{display:block;font-size:22px}
+.mem{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:10px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center}
+.mem .nm{font-weight:600;font-size:17px;display:flex;align-items:center;gap:6px}
+.mem .nm button{color:var(--mute);font-size:14px;min-height:36px;padding:0 6px}
+.mem .det{grid-column:1/-1;font-size:13px;color:var(--mute)}
+.badge{border-radius:999px;padding:4px 12px;font-weight:700;font-size:15px;white-space:nowrap}
+.badge.get{background:color-mix(in srgb,var(--in) 16%,transparent);color:var(--in)}
+.badge.pay{background:color-mix(in srgb,var(--out) 16%,transparent);color:var(--out)}
+.badge.ok{background:var(--line);color:var(--mute)}
+.addm{display:flex;gap:8px;margin:6px 0 30px}
+.addm input{flex:1;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-size:16px}
+.btn{background:var(--sea);color:#fff;border-radius:12px;padding:12px 18px;font-weight:600;min-height:44px}
+.hint{font-size:13px;color:var(--mute);margin:0 0 12px}
+main{display:flow-root;padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+
+.ov{position:fixed;inset:0;background:rgba(5,15,20,.5);display:none;align-items:flex-end;justify-content:center;z-index:10}
+.ov.show{display:flex}
+.sheet{background:var(--card);width:100%;max-width:560px;border-radius:24px 24px 0 0;padding:20px 16px calc(20px + env(safe-area-inset-bottom));max-height:92vh;overflow:auto;-webkit-overflow-scrolling:touch}
+.sheet h2{margin:0 0 12px;font-size:20px}
+.sheet label{display:block;font-size:14px;color:var(--mute);margin:10px 0 4px}
+.sheet input,.sheet select{width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);font-size:16px;min-height:46px;-webkit-appearance:none;appearance:none}
+.sheet select{background-image:linear-gradient(45deg,transparent 50%,var(--mute) 50%),linear-gradient(135deg,var(--mute) 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;background-size:5px 5px;background-repeat:no-repeat;padding-right:32px}
+.sheet select:disabled{color:var(--mute);opacity:.7}
+.sheet input[type=checkbox]{-webkit-appearance:checkbox;appearance:auto}
+.sheet .big{font-size:30px;font-weight:700;text-align:center}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.btns{display:flex;gap:10px;margin-top:18px;align-items:center}
+.btns .btn{flex:1}
+.ghost{background:var(--bg);color:var(--ink);border-radius:12px;padding:12px 16px;min-height:44px;font-weight:600}
+.del{color:var(--out);font-weight:600;min-height:44px;padding:0 8px}
+.colors{display:flex;gap:8px;flex-wrap:wrap}
+.colors button{width:40px;height:40px;border-radius:50%;border:3px solid transparent}
+.colors button.on{border-color:var(--ink)}
+.err{color:var(--out);font-size:14px;min-height:20px;margin-top:6px}
+.trips button.tr{display:flex;align-items:center;width:100%;text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:16px;padding:4px 4px 4px 14px;margin-bottom:8px;min-height:52px;font-size:17px;font-weight:600}
+.trips button.tr.on{background:var(--sea);border-color:var(--sea);color:#fff}
+.trips .tn{flex:1}
+.trips .ed{font-size:14px;font-weight:400;color:var(--mute);padding:10px 12px;border-radius:8px}
+.trips .tr.on .ed{color:rgba(255,255,255,.85)}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#0e1b22;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;z-index:20;display:none;max-width:90vw;text-align:center}
+.toast.show{display:block}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="hrow">
+      <button class="trip" id="tripBtn" aria-label="เลือกทริป"><span id="tripName">ทริป</span> ▾</button>
+      <span class="hsub">รวมทุกกระเป๋า</span>
+      <div style="position:relative">
+        <button class="menu" id="menuBtn" aria-label="เมนู">⋮</button>
+        <div class="drop" id="drop">
+          <button type="button" data-menu="export">สำรองข้อมูลเป็นไฟล์ JSON</button>
+          <button type="button" data-menu="import">นำเข้าข้อมูลจากไฟล์ JSON</button>
+        </div>
+      </div>
+    </div>
+    <div class="total num" id="total">฿0</div>
+    <div class="sub" id="totalSub"></div>
+  </div>
+</header>
+<input type="file" id="importFile" accept="application/json,.json,text/plain" hidden>
+
+<div class="pockets" id="pockets"></div>
+
+<main class="wrap">
+  <div class="acts">
+    <button class="act" data-new="in"><i style="background:var(--in)">＋</i>เงินเข้า</button>
+    <button class="act" data-new="out"><i style="background:var(--out)">－</i>จ่ายออก</button>
+    <button class="act" data-new="move"><i style="background:var(--sea)">⇄</i>ย้ายกระเป๋า</button>
+  </div>
+  <div class="tabs" role="tablist">
+    <button class="on" data-tab="hist">ประวัติ</button>
+    <button data-tab="sum">สรุปใครจ่ายเท่าไหร่</button>
+  </div>
+
+  <section id="hist">
+    <div class="filter"><span id="fLabel">ทุกกระเป๋า</span><button id="fClear" hidden>ดูทั้งหมด</button></div>
+    <div id="feed"></div>
+  </section>
+
+  <section id="sum">
+    <div class="kpis">
+      <div class="kpi"><span>ค่าใช้จ่ายทั้งหมด</span><b class="num" id="kSpent">฿0</b></div>
+      <div class="kpi"><span>หารแล้วตกคนละ</span><b class="num" id="kShare">฿0</b></div>
+      <div class="kpi"><span>เงินเข้ากองกลาง</span><b class="num" id="kIn">฿0</b></div>
+      <div class="kpi"><span>จ่ายมัดจำไปแล้ว</span><b class="num" id="kDep">฿0</b></div>
+    </div>
+    <p class="hint">หารค่าใช้จ่ายเท่ากันทุกคน · ยอดสุทธิ = เงินที่โอนเข้า + เงินที่สำรองจ่ายเอง − ส่วนที่ต้องจ่าย</p>
+    <div id="mems"></div>
+    <form class="addm" id="addMem"><input id="memName" placeholder="เพิ่มชื่อคนในทริป" aria-label="ชื่อคน" maxlength="30"><button class="btn">เพิ่ม</button></form>
+  </section>
+</main>
+
+<div class="ov" id="ov"><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
+<div class="toast" id="toast"></div>
+
+<script src="app.js"></script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+}
+</script>
+</body>
+</html>
